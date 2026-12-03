@@ -95,6 +95,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.api_management_apis : (
+        can(regex("^[0-9a-zA-Z-]{1,50}$", v.api_management_name))
+      )
+    ])
+    error_message = "[from validate.ApiManagementServiceName: must match ^[0-9a-zA-Z-]{1,50}$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_apis : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -119,10 +127,26 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.api_management_apis : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_apis : (
         v.display_name == null || (length(v.display_name) > 0)
       )
     ])
     error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_apis : (
+        v.protocols == null || (alltrue([for x in v.protocols : contains(["http", "https", "ws", "wss"], x)]))
+      )
+    ])
+    error_message = "must be one of: http, https, ws, wss"
   }
   validation {
     condition = alltrue([
@@ -143,6 +167,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.api_management_apis : (
+        v.api_type == null || (contains(["graphql", "http", "soap", "websocket"], v.api_type))
+      )
+    ])
+    error_message = "must be one of: graphql, http, soap, websocket"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_apis : (
         v.contact == null || (v.contact.name == null || (length(v.contact.name) > 0))
       )
     ])
@@ -155,6 +187,14 @@ EOT
       )
     ])
     error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_apis : (
+        v.import == null || (contains(["openapi", "openapi+json", "openapi+json-link", "openapi-link", "swagger-json", "swagger-link-json", "wadl-link-json", "wadl-xml", "wsdl", "wsdl-link"], v.import.content_format))
+      )
+    ])
+    error_message = "must be one of: openapi, openapi+json, openapi+json-link, openapi-link, swagger-json, swagger-link-json, wadl-link-json, wadl-xml, wsdl, wsdl-link"
   }
   validation {
     condition = alltrue([
@@ -199,11 +239,35 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.api_management_apis : (
+        v.oauth2_authorization == null || (can(regex("^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,78}[a-zA-Z0-9])?$", v.oauth2_authorization.authorization_server_name)))
+      )
+    ])
+    error_message = "[from validate.ApiManagementChildName: must match ^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,78}[a-zA-Z0-9])?$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_apis : (
+        v.openid_authentication == null || (can(regex("^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,78}[a-zA-Z0-9])?$", v.openid_authentication.openid_provider_name)))
+      )
+    ])
+    error_message = "[from validate.ApiManagementChildName: must match ^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,78}[a-zA-Z0-9])?$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_apis : (
+        v.openid_authentication == null || (v.openid_authentication.bearer_token_sending_methods == null || (alltrue([for x in v.openid_authentication.bearer_token_sending_methods : contains(["authorizationHeader", "query"], x)])))
+      )
+    ])
+    error_message = "must be one of: authorizationHeader, query"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_apis : (
         v.version_description == null || (length(v.version_description) > 0)
       )
     ])
     error_message = "must not be empty"
   }
-  # Note: 15 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
