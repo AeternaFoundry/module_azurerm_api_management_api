@@ -54,18 +54,18 @@ EOT
     name                  = string
     resource_group_name   = string
     revision              = string
-    version               = optional(string)
-    terms_of_service_url  = optional(string)
-    subscription_required = optional(bool)
-    source_api_id         = optional(string)
-    service_url           = optional(string)
-    protocols             = optional(set(string))
-    version_description   = optional(string)
-    path                  = optional(string)
-    display_name          = optional(string)
-    description           = optional(string)
     api_type              = optional(string)
+    description           = optional(string)
+    display_name          = optional(string)
+    path                  = optional(string)
+    protocols             = optional(set(string))
     revision_description  = optional(string)
+    service_url           = optional(string)
+    source_api_id         = optional(string)
+    subscription_required = optional(bool)
+    terms_of_service_url  = optional(string)
+    version               = optional(string)
+    version_description   = optional(string)
     version_set_id        = optional(string)
     contact = optional(object({
       email = optional(string)
@@ -157,7 +157,7 @@ EOT
         v.protocols == null || (alltrue([for x in v.protocols : contains(["http", "https", "ws", "wss"], x)]))
       )
     ])
-    error_message = "must be one of: http, https, ws, wss"
+    error_message = "must be one of: \"http\", \"https\", \"ws\", \"wss\""
   }
   validation {
     condition = alltrue([
@@ -181,7 +181,7 @@ EOT
         v.api_type == null || (contains(["graphql", "http", "soap", "websocket"], v.api_type))
       )
     ])
-    error_message = "must be one of: graphql, http, soap, websocket"
+    error_message = "must be one of: \"graphql\", \"http\", \"soap\", \"websocket\""
   }
   validation {
     condition = alltrue([
@@ -205,7 +205,7 @@ EOT
         v.import == null || (contains(["openapi", "openapi+json", "openapi+json-link", "openapi-link", "swagger-json", "swagger-link-json", "wadl-link-json", "wadl-xml", "wsdl", "wsdl-link"], v.import.content_format))
       )
     ])
-    error_message = "must be one of: openapi, openapi+json, openapi+json-link, openapi-link, swagger-json, swagger-link-json, wadl-link-json, wadl-xml, wsdl, wsdl-link"
+    error_message = "must be one of: \"openapi\", \"openapi+json\", \"openapi+json-link\", \"openapi-link\", \"swagger-json\", \"swagger-link-json\", \"wadl-link-json\", \"wadl-xml\", \"wsdl\", \"wsdl-link\""
   }
   validation {
     condition = alltrue([
@@ -269,7 +269,7 @@ EOT
         v.openid_authentication == null || (v.openid_authentication.bearer_token_sending_methods == null || (alltrue([for x in v.openid_authentication.bearer_token_sending_methods : contains(["authorizationHeader", "query"], x)])))
       )
     ])
-    error_message = "must be one of: authorizationHeader, query"
+    error_message = "must be one of: \"authorizationHeader\", \"query\""
   }
   validation {
     condition = alltrue([

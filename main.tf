@@ -5,18 +5,18 @@ resource "azurerm_api_management_api" "api_management_apis" {
   name                  = each.value.name
   resource_group_name   = each.value.resource_group_name
   revision              = each.value.revision
-  version               = each.value.version
-  terms_of_service_url  = each.value.terms_of_service_url
-  subscription_required = each.value.subscription_required
-  source_api_id         = each.value.source_api_id
-  service_url           = each.value.service_url
-  protocols             = each.value.protocols
-  version_description   = each.value.version_description
-  path                  = each.value.path
-  display_name          = each.value.display_name
-  description           = each.value.description
   api_type              = each.value.api_type
+  description           = each.value.description
+  display_name          = each.value.display_name
+  path                  = each.value.path
+  protocols             = each.value.protocols
   revision_description  = each.value.revision_description
+  service_url           = each.value.service_url
+  source_api_id         = each.value.source_api_id
+  subscription_required = each.value.subscription_required
+  terms_of_service_url  = each.value.terms_of_service_url
+  version               = each.value.version
+  version_description   = each.value.version_description
   version_set_id        = each.value.version_set_id
 
   dynamic "contact" {
